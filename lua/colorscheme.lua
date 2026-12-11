@@ -1,13 +1,5 @@
 vim.pack.add({ "https://github.com/aktersnurra/no-clown-fiesta.nvim" })
 require("no-clown-fiesta").setup()
--- vim.pack.add({ "https://github.com/metalelf0/black-metal-theme-neovim" })
--- require("black-metal").setup({
--- 	-- theme = "windir",
--- 	-- variant = "light",
--- 	-- transparent = true
--- })
--- vim.cmd.colorscheme("mayhem")
-
 vim.cmd.colorscheme("no-clown-fiesta")
 
 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
@@ -18,7 +10,7 @@ vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "CursorColumn", { bg = "NONE" })
 --
 vim.api.nvim_set_hl(0, "@string", { fg = "#B4BE82" })
-vim.api.nvim_set_hl(0, "@number", { fg = "#B4BE82" })
+vim.api.nvim_set_hl(0, "@number", { fg = "#a2b5c1" })
 -- vim.api.nvim_set_hl(0, "@type", { fg = "#a2b5c1" })
 --
 vim.api.nvim_set_hl(0, "@operator", { fg = "#919191" })
@@ -34,7 +26,8 @@ vim.api.nvim_set_hl(0, "@keyword.conditional", { fg = "#6e94b2", })
 vim.api.nvim_set_hl(0, "@keyword.function", { fg = "#6e94b2", })
 vim.api.nvim_set_hl(0, "@keyword.repeat", { fg = "#6e94b2", })
 vim.api.nvim_set_hl(0, "@keyword.operator", { fg = "#6e94b2", })
-vim.api.nvim_set_hl(0, "@constant.builtin", { fg = "#b46958" })
+vim.api.nvim_set_hl(0, "@constant.builtin", { fg = "#a2b5c1" })
+-- vim.api.nvim_set_hl(0, "@constant.builtin", { fg = "#a2b5c1" })
 -- vim.api.nvim_set_hl(0, "CursorLine", { bg = "#2a2d3d" })
 vim.api.nvim_set_hl(0, "CursorLine", { bg = "#202020" })
 vim.api.nvim_set_hl(0, "DapBreak", { fg = "#b46958" })
