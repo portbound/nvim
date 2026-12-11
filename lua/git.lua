@@ -1,5 +1,6 @@
 vim.pack.add({ "https://github.com/barrettruth/diffs.nvim" })
 vim.pack.add({ "https://github.com/justinmk/guh.nvim" })
+vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim" })
 
 local function get_repo_root()
 	local file = vim.api.nvim_buf_get_name(0)
@@ -22,25 +23,26 @@ local function get_default_branch(repo)
 	return vim.trim(result.stdout):gsub('^refs/remotes/origin/', '')
 end
 
-vim.keymap.set("n", "<leader>gr", function()
-	vim.ui.input({ prompt = "Review against branch (leave blank for remote default): " }, function(branch)
-		if branch == nil then
-			return
-		end
-		if branch == "" then
-			local repo = get_repo_root()
-			if repo then
-				branch = get_default_branch(repo)
-			end
-		end
-		vim.cmd('tabnew')
-		vim.cmd('Diff review ++layout=split ' .. (branch or ''))
-	end)
-end, { desc = "Review Diff" })
+-- vim.keymap.set("n", "<leader>gr", function()
+-- 	vim.ui.input({ prompt = "Review against branch (leave blank for remote default): " }, function(branch)
+-- 		if branch == nil then
+-- 			return
+-- 		end
+-- 		if branch == "" then
+-- 			local repo = get_repo_root()
+-- 			if repo then
+-- 				branch = get_default_branch(repo)
+-- 			end
+-- 		end
+-- 		vim.cmd('tabnew')
+-- 		vim.cmd('Diff review ++layout=split ' .. (branch or ''))
+-- 	end)
+-- end, { desc = "Review Diff" })
+--
+-- vim.keymap.set("n", ">", "<Plug>(diffs-review-next-file)")
+-- vim.keymap.set("n", "<", "<Plug>(diffs-review-next-file)")
 
-vim.keymap.set("n", ">", "<Plug>(diffs-review-next-file)")
-vim.keymap.set("n", "<", "<Plug>(diffs-review-next-file)")
-
-vim.keymap.set("n", "<leader>gh", function()
-	vim.cmd('tab Guh')
-end, { desc = "Launch Guh" })
+-- vim.keymap.set("n", "<leader>gh", function()
+-- 	vim.cmd('tab Guh')
+-- end, { desc = "Launch Guh" })
+--

@@ -1,9 +1,9 @@
 require("lsp")
-require("git")
+require("keymaps")
 require("autocommands")
 require("diagnostics")
 require("options")
-require("keymaps")
+require("git")
 require("colorscheme")
 
 vim.cmd('cnoreabbrev W w')
