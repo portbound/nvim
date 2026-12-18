@@ -1,8 +1,8 @@
+require("options")
 require("lsp")
 require("keymaps")
 require("autocommands")
 require("diagnostics")
-require("options")
 require("git")
 require("colorscheme")
 
