@@ -124,12 +124,12 @@ vim.keymap.set("n", "gS", function()
 end, { desc = "goto symbols (workspace)" })
 
 vim.keymap.set('n', '<leader>gq', function()
-  vim.async.run(function()
-    local err = vim.async.await(3, require('gitsigns').setqflist, 'all', { open = false })
-    if err then
-      error(err, 0)
-    end
-    vim.async.await(1, vim.schedule) -- make sure we're back on the main loop before opening UI
-    fz.quickfix()
-  end)
+	vim.async.run(function()
+		local err = vim.async.await(3, require('gitsigns').setqflist, 'all', { open = false })
+		if err then
+			error(err, 0)
+		end
+		vim.async.await(1, vim.schedule) -- make sure we're back on the main loop before opening UI
+		fz.quickfix()
+	end)
 end, { desc = 'Gitsigns hunks to quickfix (no window)' })
